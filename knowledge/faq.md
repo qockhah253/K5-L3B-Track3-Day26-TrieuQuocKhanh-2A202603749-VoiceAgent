@@ -1,34 +1,55 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Knowledge base — Hỏi đáp Ký túc xá & Đời sống sinh viên
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+## Giờ đóng mở cổng ký túc xá là mấy giờ?
+Cổng ký túc xá mở từ 5 giờ sáng đến 23 giờ tối hằng ngày. Sau 23 giờ, sinh viên về muộn cần xuất trình thẻ sinh viên cho bảo vệ trực cổng để ghi nhận và vào khu nội trú.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Chi phí thuê phòng ký túc xá một tháng bao nhiêu?
+Phí nội trú là 1 triệu 200 nghìn đồng mỗi tháng cho phòng tiêu chuẩn 4 người, và 2 triệu đồng mỗi tháng cho phòng 2 người có máy lạnh. Mức phí này đã bao gồm tiền nước sinh hoạt và internet.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Tiền điện ký túc xá tính như thế nào?
+Mỗi phòng có đồng hồ điện riêng. Định mức miễn phí là 30 số điện mỗi người một tháng, phần vượt định mức tính theo giá 2 nghìn 500 đồng một số và chia đều cho các thành viên trong phòng.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Cách đăng ký ở ký túc xá cho tân sinh viên?
+Sinh viên đăng nhập cổng thông tin sinh viên, vào mục Đăng ký nội trú, chọn loại phòng mong muốn và nộp hồ sơ trực tuyến trước ngày 15 tháng 8. Kết quả xét duyệt sẽ được gửi qua email trường trong vòng 3 ngày làm việc.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Hồ sơ nhận phòng ký túc xá cần mang những gì?
+Khi đến nhận phòng, sinh viên cần mang theo căn cước công dân bản gốc, giấy báo nhập học hoặc thẻ sinh viên, hai ảnh thẻ 3x4 và biên lai đã đóng tiền cọc nội trú.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Tiền cọc ký túc xá là bao nhiêu và khi nào được hoàn?
+Tiền cọc tài sản là 1 triệu đồng, đóng một lần khi nhận phòng. Khoản cọc này sẽ được hoàn trả đầy đủ vào tài khoản ngân hàng trong vòng 14 ngày sau khi sinh viên làm thủ tục trả phòng và không làm hư hỏng tài sản.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Có được nấu ăn trong phòng ký túc xá không?
+Sinh viên không được nấu ăn bằng bếp gas, bếp từ hoặc bếp điện trong phòng ngủ để đảm bảo phòng cháy chữa cháy. Mỗi tầng đều có khu bếp chung trang bị lò vi sóng và ấm đun siêu tốc để sử dụng miễn phí.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Giờ tự học và giữ trật tự ban đêm quy định ra sao?
+Từ 22 giờ tối đến 6 giờ sáng hôm sau là khung giờ yên tĩnh. Sinh viên cần giảm âm lượng, không tụ tập ồn ào ở hành lang và tắt đèn chính của phòng trước 23 giờ 30 phút.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Có được dẫn người thân hoặc bạn bè vào phòng không?
+Khách bên ngoài không được lên khu vực phòng ở. Người thân và bạn bè đến thăm có thể gặp sinh viên tại sảnh tiếp khách tầng trệt từ 7 giờ sáng đến 21 giờ tối và phải đăng ký tại bàn bảo vệ.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Dịch vụ giặt ủi trong ký túc xá hoạt động thế nào?
+Khu giặt sấy tự động nằm ở tầng 1 của mỗi tòa nhà, hoạt động 24 giờ mỗi ngày. Giá mỗi lượt giặt hoặc sấy là 15 nghìn đồng, thanh toán bằng cách quét mã QR trực tiếp trên máy.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Làm sao để báo sửa chữa khi phòng bị hỏng thiết bị?
+Khi bóng đèn, máy lạnh, vòi nước hoặc ổ cắm bị hỏng, sinh viên gửi yêu cầu trên ứng dụng Campus Care hoặc báo trực tiếp tại quầy lễ tân tầng trệt. Đội kỹ thuật sẽ xử lý trong vòng 24 giờ.
+
+## Mất thẻ từ ra vào thang máy hoặc phòng ở thì xử lý thế nào?
+Sinh viên cần báo ngay cho ban quản lý ký túc xá để khóa thẻ cũ và làm lại thẻ mới. Phí cấp lại thẻ từ là 50 nghìn đồng và nhận thẻ mới sau 1 ngày làm việc.
+
+## Ký túc xá có chỗ gửi xe máy và xe đạp không?
+Tầng hầm B1 dành riêng cho sinh viên nội trú gửi xe máy và xe đạp. Phí gửi xe đạp miễn phí, còn phí gửi xe máy là 80 nghìn đồng một tháng, đăng ký theo kỳ tại quầy bảo vệ.
+
+## Quy định về việc chuyển phòng hoặc đổi bạn cùng phòng?
+Sinh viên có thể nộp đơn xin chuyển phòng trong hai tuần đầu của mỗi học kỳ thông qua cổng thông tin sinh viên. Việc chuyển phòng chỉ được thực hiện khi có lý do chính đáng và còn chỗ trống phù hợp.
+
+## Mạng Wi-Fi trong ký túc xá kết nối bằng tài khoản nào?
+Sinh viên kết nối mạng tên Campus-Dorm và đăng nhập bằng email trường cùng mật khẩu cổng sinh viên. Nếu tốc độ mạng chậm hoặc mất kết nối, hãy liên hệ bộ phận IT qua số nội bộ 109.
+
+## Có được nuôi thú cưng trong ký túc xá không?
+Ký túc xá không cho phép nuôi chó, mèo hoặc bất kỳ loại thú cưng nào trong khu nội trú nhằm đảm bảo vệ sinh chung và tránh ảnh hưởng đến các sinh viên khác.
+
+## Thủ tục xin về muộn hoặc vắng mặt qua đêm thế nào?
+Nếu về sau 23 giờ hoặc vắng mặt qua đêm, sinh viên cần điền phiếu báo vắng trực tuyến trên cổng sinh viên trước 21 giờ cùng ngày để ban quản lý nắm thông tin và hỗ trợ khi cần thiết.
+
+## Số điện thoại khẩn cấp của bảo vệ và y tế ký túc xá là gì?
+Khi có sự cố khẩn cấp về an ninh hoặc sức khỏe vào ban đêm, sinh viên gọi trực tiếp đường dây nóng bảo vệ trực 24/7 qua số 024 3999 8888 hoặc đến phòng y tế tại tầng 1 tòa A.
